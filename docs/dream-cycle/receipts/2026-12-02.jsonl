@@ -1,2 +1,4 @@
 {"ts":"2026-12-02T10:24:14Z","kind":"intent","action":"issue","target":"ruvnet/dream-machine","inputs_sha256":"1ea3835124f88f9987fa6039a13a86aff5fb35c551d55950db6a7d7535b111ac"}
 {"ts":"2026-12-02T10:24:24Z","kind":"result","action":"issue","target":"ruvnet/dream-machine","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/issues/223"}
+{"ts":"2026-12-02T10:24:56Z","kind":"intent","action":"push","target":"dream/2026-12-02-ledger","inputs_sha256":"00303db9ca575c9a6b4e1ef891a3e59c6c67cc2d"}
+{"ts":"2026-12-02T10:25:09Z","kind":"result","action":"push","target":"dream/2026-12-02-ledger","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/tree/dream/2026-12-02-ledger"}
