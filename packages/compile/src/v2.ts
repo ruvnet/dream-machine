@@ -228,5 +228,20 @@ From ruvnet/core-memory (AGENTS.md rule 5; issue #187). It binds every step belo
    \`SKIP: already ran <DATE>\`.
 3. **Pinned tooling.** Run external packages only at the exact versions named
    in this prompt; never \`@latest\` or a bare package name. List every external
-   tool and version actually used in the FINAL REPORT.`;
+   tool and version actually used in the FINAL REPORT.
+4. **Missed-night detection.** Before STEP 1, compute \`YESTERDAY\` (UTC, one
+   day before DATE) and search for any trace of that night: a
+   \`${branchPrefix}<YESTERDAY>-*\` ref (\`git ls-remote --heads origin\`); a PR
+   with that head via \`gh pr list --state all --search 'head:${branchPrefix}<YESTERDAY>-'\`
+   (never just \`--state open\` — a merged PR's branch is usually deleted, so
+   only \`--state all\` still proves the night ran); a ledger-touching commit
+   dated \`<YESTERDAY>\` in \`git log --all\`; or a \`${CONSOLIDATE_MARKER}\` PR
+   comment posted that date (a CONSOLIDATE night leaves no new branch or PR).
+   If none exists anywhere, the night was silently missed: record
+   \`MISSED_NIGHT=<YESTERDAY>\` in tonight's ledger row's Prior-night fates
+   column instead of proceeding as if every night ran, and widen STEP 1.1's
+   learning-signal window back past the gap so a miss is never silently
+   absorbed into "nights considered". This generalizes STEP 1.6 item 1's
+   self-review-specific forecast check to every night, not only self-review
+   nights.`;
 }

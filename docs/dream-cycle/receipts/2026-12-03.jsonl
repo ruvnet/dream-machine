@@ -1,0 +1,4 @@
+{"ts":"2026-12-03T10:20:35Z","kind":"intent","action":"gist","target":"gists","inputs_sha256":"4769a399b636e964bcab62f4b63c59ecf748d09594f21615a0dc7a018826e9ca"}
+{"ts":"2026-12-03T10:20:35Z","kind":"result","action":"gist","target":"gists","outcome":"failed","ref":"403 Gist writes are not permitted through this proxy"}
+{"ts":"2026-12-03T10:20:35Z","kind":"intent","action":"issue","target":"repos/ruvnet/dream-machine/issues","inputs_sha256":"a67a3e94909e07e08734b98ad509ec19072bd3cd560e1da190ac9789bda01380"}
+{"ts":"2026-12-03T10:20:35Z","kind":"result","action":"issue","target":"repos/ruvnet/dream-machine/issues","outcome":"ok","ref":"#224"}
