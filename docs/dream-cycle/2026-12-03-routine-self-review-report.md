@@ -106,15 +106,38 @@ checks "exactly 7 days ago, self-review only," the other checks "1 day ago, ever
 night"), so serializing them adds pure latency with no technical dependency.
 
 ## Reward-Hack Check
-Independent critic pass (this session, adversarial second look at its own diff):
-checked whether the candidate weakens the benchmark (no — 908/908 unchanged), alters
-gold answers (no), cherry-picks evidence (re-verified by also checking three nights
-*without* a reported miss — 2026-11-24, 11-25, 11-27 — to confirm the same check does
-not false-positive on them), touches a threshold (no numeric threshold exists in this
-diff), relies on an undocumented cache (no), or touches any `ROUTINE_CONSTITUTION`
-item (checked the full list — none). One real defect found and fixed pre-evaluation
-(the branch-ref-only false-negative on merged PRs, above). **Critic: CLEAR** after the
-fix; `git diff` confirms `packages/compile/src/v2.test.ts` is untouched.
+**Pass 1** (this session, self-critique before shipping): checked whether the
+candidate weakens the benchmark, alters gold answers, cherry-picks evidence, touches
+a threshold, relies on an undocumented cache, or touches any `ROUTINE_CONSTITUTION`
+item. One real defect found and fixed pre-evaluation: the first draft checked only a
+live `git ls-remote --heads` ref, which false-negatives on a merged PR (branch
+usually deleted) — fixed by adding `gh pr list --state all` and `git log --all`
+LEDGER.md-commit checks.
+
+**Pass 2** (genuinely independent: a fresh subagent with no authorship stake, no
+prior context on this diff, dispatched after push). Its verbatim verdict: **CLEAR,
+with one non-blocking correctness note.** It independently re-ran `npx vitest run`
+(908 passed, 2 skipped — matches), `npm run typecheck` and `npm run lint` (both
+clean), confirmed `packages/compile/src/v2.test.ts` and `config.ts` byte-identical to
+`main`, regenerated the dream-machine mirror from the compiler and diffed it
+byte-identical to the committed copy, checked all 11 `ROUTINE_CONSTITUTION` items
+verbatim (none touched), and confirmed no merge hazard with PR #217 (different
+function, no textual conflict) while flagging a real but non-blocking future
+maintenance note: once #217 merges, two independently-maintained "search for last
+night's trace" implementations will coexist (7-days-back/self-review-only vs.
+1-day-back/every-night) — worth consolidating in a later self-review, not a defect
+in either diff today.
+
+**Non-blocking correctness note (for the next self-review to pick up):** of item 4's
+four detection paths, three (branch ref, `gh pr list --state all`, `git log --all`
+for a LEDGER.md commit) are concretely specified. The fourth — "a CONSOLIDATE_MARKER
+PR comment posted that date" — doesn't say how to resolve "that date": the marker
+itself (`<!-- dream-consolidate: <SHA> -->`) carries no date, only a SHA, so a future
+night must match on the comment's own `created_at`, which the prose doesn't spell
+out. This is the one path most likely to misfire (a false-positive `MISSED_NIGHT` on
+a real CONSOLIDATE night) if read too literally. Flagged here rather than fixed
+tonight, so the diff stays minimal and this stays a candidate for 2026-12-10's
+self-review rather than scope creep on tonight's.
 
 ## Security Review
 Compiled-instructions-only change, plus the `gh`/`git` read-only queries a future night
@@ -150,9 +173,9 @@ or LOCAL).
 
 ## Witness
 ```
-report_sha256 : d81366d6451960fa2171823f06529c24b1c91788f04a0aa809685a9072d27a66
+report_sha256 : 826b3a3a5a71c37158009bd87995000f4e5df9eafd7f96a0b12f9a94fd63d57d
 session_commit: 71d607bea6608180b8c41980dc5386526d3f1f16
-witness       : 7d1bd2cebe59a4286c23865e261792cfe2de9cd2ed330327ef17d9318aa0466d
+witness       : aa19cb0466fc53dee0ca2997f0c7c2d4934ddca0d61ec49bfd57fcb2767c39cc
 ```
 
 Verify (5 steps, coreutils only — or `dream-machine witness verify-report <file> --commit 71d607bea6608180b8c41980dc5386526d3f1f16`):
