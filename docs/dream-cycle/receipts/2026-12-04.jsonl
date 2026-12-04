@@ -1,0 +1,2 @@
+{"ts":"2026-12-04T10:20:42Z","kind":"intent","action":"create_issue","target":"ruvnet/dream-machine","inputs_sha256":"9f79972bbafdd8a7f1007d28fc5e14e71ee397e73ac99d392c38eff18bf2d763"}
+{"ts":"2026-12-04T10:21:44Z","kind":"result","action":"create_issue","target":"ruvnet/dream-machine#226","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/issues/226"}
