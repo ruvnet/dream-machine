@@ -1,2 +1,6 @@
 {"ts":"2026-12-04T10:20:42Z","kind":"intent","action":"create_issue","target":"ruvnet/dream-machine","inputs_sha256":"9f79972bbafdd8a7f1007d28fc5e14e71ee397e73ac99d392c38eff18bf2d763"}
 {"ts":"2026-12-04T10:21:44Z","kind":"result","action":"create_issue","target":"ruvnet/dream-machine#226","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/issues/226"}
+{"ts":"2026-12-04T10:22:21Z","kind":"intent","action":"push","target":"dream/2026-12-04-ledger","inputs_sha256":"c751330b4d7be2c09a82d5dc0168e38bbbef3483"}
+{"ts":"2026-12-04T10:22:33Z","kind":"result","action":"push","target":"dream/2026-12-04-ledger","outcome":"ok","ref":"refs/heads/dream/2026-12-04-ledger"}
+{"ts":"2026-12-04T10:22:33Z","kind":"intent","action":"create_pr","target":"ruvnet/dream-machine","inputs_sha256":"cd0bea410ee7b8e425788e6ff29303c584dc1b2adf75d11558785217ea476819"}
+{"ts":"2026-12-04T10:22:53Z","kind":"result","action":"create_pr","target":"ruvnet/dream-machine","outcome":"failed","ref":"aborted before any gh call: MODE=RESEARCH-ONLY (STEP 1.5 rule 2) explicitly forbids opening a PR tonight; intent line logged in error, corrected here, no PR created"}
