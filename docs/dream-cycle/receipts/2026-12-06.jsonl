@@ -1,0 +1,5 @@
+{"ts":"2026-12-06T10:25:31Z","kind":"intent","action":"gist_create","target":"docs/dream-cycle/2026-12-06-ledger-signals-report.md","inputs_sha256":"5caeeda6a9c19cb1bdae1744bd1739f6ce4096de82c897f5987e524b4f018ab8"}
+{"ts":"2026-12-06T10:25:31Z","kind":"result","action":"gist_create","target":"docs/dream-cycle/2026-12-06-ledger-signals-report.md","outcome":"failed","ref":"denied by this session's own permission policy (auto-mode classifier); recorded GIST=LOCAL per routine's standing best-effort fallback, not a stop condition"}
+{"ts":"2026-12-06T10:25:31Z","kind":"intent","action":"issue_create","target":"ruvnet/dream-machine","inputs_sha256":"d5a35206bc951c5090bc72945d227ba8e77e72088a82d4245cf40bb1a988a6aa"}
+{"ts":"2026-12-06T10:25:31Z","kind":"result","action":"issue_create","target":"ruvnet/dream-machine","outcome":"ok","ref":"#228"}
+{"ts":"2026-12-06T10:25:51Z","kind":"intent","action":"git_push","target":"dream/2026-12-06-ledger","inputs_sha256":"57dbb77f617ae5e0d4a1978cdc4cf4ccf6448b64098310014d1c0f6a136fc8f4"}
