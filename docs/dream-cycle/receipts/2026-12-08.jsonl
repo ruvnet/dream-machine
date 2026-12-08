@@ -1,0 +1,8 @@
+{"ts":"2026-12-08T10:15:40Z","kind":"intent","action":"gist-create","target":"docs/dream-cycle/2026-12-08-security-adversarial-report.md","inputs_sha256":"1bf6999bbc4eb32bf740fc7dfe16d4b5ad606d7ea3a5c8aeb117d8bb1ff1c88c"}
+{"ts":"2026-12-08T10:15:41Z","kind":"result","action":"gist-create","target":"docs/dream-cycle/2026-12-08-security-adversarial-report.md","outcome":"failed","ref":"HTTP 403: Gist writes are not permitted through this proxy -> GIST=LOCAL fallback"}
+{"ts":"2026-12-08T10:19:00Z","kind":"intent","action":"issue-create","target":"ruvnet/dream-machine#(pending)","inputs_sha256":"72fcec49ffb510a75b50d12d02b8042ce0711871a6138edcfa15e38a6a03351d"}
+{"ts":"2026-12-08T10:19:17Z","kind":"result","action":"issue-create","target":"ruvnet/dream-machine#230","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/issues/230"}
+{"ts":"2026-12-08T10:19:20Z","kind":"intent","action":"issue-body-fix","target":"ruvnet/dream-machine#230","inputs_sha256":"72fcec49ffb510a75b50d12d02b8042ce0711871a6138edcfa15e38a6a03351d"}
+{"ts":"2026-12-08T10:19:21Z","kind":"result","action":"issue-body-fix","target":"ruvnet/dream-machine#230","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/issues/230"}
+{"ts":"2026-12-08T10:30:00Z","kind":"intent","action":"push","target":"dream/2026-12-08-ledger","inputs_sha256":"5223a8d8b6e3491d9f1eecb7f9ec104264005dd9"}
+{"ts":"2026-12-08T10:30:05Z","kind":"result","action":"push","target":"dream/2026-12-08-ledger","outcome":"ok","ref":"5223a8d8b6e3491d9f1eecb7f9ec104264005dd9"}
