@@ -155,8 +155,34 @@ GitHub state.
 
 # STEP 1.1: LEARNING SIGNALS
 
-Apply the ledger's learning signals (compute with `dream-machine ledger signals`
-if available):
+`dream-machine ledger signals` only reflects live GitHub state if told to:
+omitting `--merged` silently defaults `zeroMergeStreak` to an unverified
+worst-case `true` (the CLI's own documented behavior), which has produced a
+false "zero merged" narrative in this repo's own ledger more than once.
+Classify every `dream/*` candidate PR once, live. `gh pr list` depends
+on GitHub GraphQL, which this routine cannot always reach (confirmed: it can fail
+closed with an explicit 403 naming that restriction) — use the REST endpoint
+instead, and `--paginate` rather than a guessed `--limit`, so a long PR history
+can never silently truncate the count the way an unpaginated call would. Pipe the
+merged pages through `jq` as a separate step, never `gh api`'s own inline
+`--jq` alongside `--paginate` — that applies the filter per page and concatenates
+the results into several JSON arrays back to back, not one valid document:
+
+```bash
+gh api --paginate "repos/{owner}/{repo}/pulls?state=all&per_page=100" \
+  | jq '[.[] | select(.head.ref | startswith("dream/"))]'
+```
+
+Filter that JSON to a non-null `merged_at` for the comma-joined `--merged` list
+(its `number` field) and to `state == "open"` for the open count, then pass both
+through:
+
+```bash
+dream-machine ledger signals --merged "<comma-joined MERGED PR numbers>" --open-count <count of OPEN entries>
+```
+
+(If a later step also needs a live PR classification tonight, reuse this one
+instead of a second `gh` call.) Apply the resulting signals:
 - a finding repeated in ≥3 prior nights → rotate to the next slot's DEEP surface;
 - zero of the last 14 candidate PRs merged → bias to a tiny, one-parameter,
   easily-reviewable candidate;
