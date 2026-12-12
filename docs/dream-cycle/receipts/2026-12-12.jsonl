@@ -1,0 +1,4 @@
+{"ts":"2026-12-12T10:18:54Z","kind":"intent","action":"gist-create","target":"dream-gist-2026-12-12","inputs_sha256":"a078d0216c9dba3450515f3f9df39ef94ffa6e21791b0252b531fc83bbdca272"}
+{"ts":"2026-12-12T10:18:59Z","kind":"result","action":"gist-create","target":"dream-gist-2026-12-12","outcome":"failed","ref":"proxy 403 Gist writes not permitted"}
+{"ts":"2026-12-12T10:19:59Z","kind":"intent","action":"issue-create","target":"[Dream Cycle 2026-12-12] evaluation-adapters","inputs_sha256":"e419756c351b060c54052dd7b56680f20bd046e7fc517ecfb6081296c36db114"}
+{"ts":"2026-12-12T10:20:03Z","kind":"result","action":"issue-create","target":"[Dream Cycle 2026-12-12] evaluation-adapters","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/issues/236"}
