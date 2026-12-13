@@ -1,0 +1,6 @@
+{"ts":"2026-12-13T10:14:20Z","kind":"intent","action":"gist_create","target":"gist.github.com (public)","inputs_sha256":"3c26e9c8898f7a31e79956d94ff6691e21b8588a701be0f837cd01811e80e5b4"}
+{"ts":"2026-12-13T10:14:21Z","kind":"result","action":"gist_create","target":"gist.github.com (public)","outcome":"failed","ref":"denied by this session's own auto-mode safety classifier (Sensitive Information Leakage) before any network call was made; not retried; GIST=LOCAL per documented fallback"}
+{"ts":"2026-12-13T10:21:12Z","kind":"intent","action":"issue_create","target":"ruvnet/dream-machine","inputs_sha256":"f23e9c7cd1690cba3c912d6d49d6291fae54f874f139547d13c5ccc680164625"}
+{"ts":"2026-12-13T10:21:13Z","kind":"result","action":"issue_create","target":"ruvnet/dream-machine#237","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/issues/237"}
+{"ts":"2026-12-13T10:22:45Z","kind":"intent","action":"push","target":"origin/dream/2026-12-13-ledger","inputs_sha256":"61866a7e23cf69cd3f1d065475188e29355ffbb4"}
+{"ts":"2026-12-13T10:22:47Z","kind":"result","action":"push","target":"origin/dream/2026-12-13-ledger","outcome":"ok","ref":"61866a7e23cf69cd3f1d065475188e29355ffbb4"}
