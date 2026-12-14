@@ -1,0 +1,4 @@
+{"ts":"2026-12-14T10:17:56Z","kind":"intent","action":"gist_create","target":"public gist","inputs_sha256":"f5acf9def68f2f117d1d675b8a395f93abc8f5a0d647099e3c74e618a461acd3"}
+{"ts":"2026-12-14T10:18:00Z","kind":"result","action":"gist_create","target":"public gist","outcome":"failed","ref":"HTTP 403 network proxy: Gist writes are not permitted"}
+{"ts":"2026-12-14T10:19:07Z","kind":"intent","action":"issue_create","target":"ruvnet/dream-machine issue","inputs_sha256":"d5f7d266f0af72037a5deaa2c9c79bc5e14dc65ab1716c0bab06ab2337a8d6e8"}
+{"ts":"2026-12-14T10:19:11Z","kind":"result","action":"issue_create","target":"ruvnet/dream-machine issue","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/issues/238"}
