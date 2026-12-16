@@ -1,1 +1,2 @@
 {"ts":"2026-12-16T10:45:27Z","kind":"intent","action":"push","target":"dream/2026-12-16-ledger","inputs_sha256":"3ad60907e0b171fbc9639380cf937c781491116f6489eaa2c4f0927b8ddc13d3"}
+{"ts":"2026-12-16T10:45:56Z","kind":"result","action":"push","target":"dream/2026-12-16-ledger","outcome":"ok","ref":"eb3f24d7f885d27ba2f1d9865ea02372468dbf3b"}
