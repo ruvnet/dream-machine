@@ -179,7 +179,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
  * from row dates (caught in review: they inflated distinctDatesInWindow /
  * lastRowDate / daysSinceLastRow / ledgerStale, and passed verifyLedger).
  */
-function isValidCalendarDate(s: string): boolean {
+export function isValidCalendarDate(s: string): boolean {
   if (!DATE_RE.test(s)) return false;
   const [y, m, d] = s.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d));
@@ -316,6 +316,17 @@ export interface LearningSignals {
    * count reach the same dashboard `zeroMergeStreak` already reaches.
    */
   reviewBacklogSize: number | null;
+  /**
+   * Days between `today` and the oldest currently-open, unmerged dream-cycle
+   * candidate PR's creation date (`oldestOpenPrDate`), or null when either is
+   * omitted. `reviewBacklogSize` says HOW MANY candidates are waiting; it
+   * cannot tell a 6-PR backlog that turned over last week from a 6-PR backlog
+   * that has sat untouched for 90 days — both read as `reviewBacklogSize: 6`.
+   * A live GitHub check of the oldest open candidate's `created_at` knows
+   * which one it is; this field surfaces that age alongside the count instead
+   * of leaving it to be rediscovered by hand every self-review night.
+   */
+  oldestOpenPrAgeDays: number | null;
 }
 
 export interface SignalOptions {
@@ -346,6 +357,15 @@ export interface SignalOptions {
    * prior behavior — this option adds a field, it changes no existing one).
    */
   openCandidateCount?: number;
+  /**
+   * Creation date (YYYY-MM-DD) of the oldest currently-open, unmerged
+   * dream-cycle candidate PR, from a live GitHub check the caller already
+   * ran (e.g. the minimum `createdAt` among `--open-count`'s own PRs). Omit
+   * for `oldestOpenPrAgeDays: null` (byte-identical prior behavior — this
+   * option adds a field, it changes no existing one). Ignored when `today`
+   * is not also supplied, or when the date fails calendar validation.
+   */
+  oldestOpenPrDate?: string;
 }
 
 /** Whole days between two YYYY-MM-DD dates (UTC, `to` minus `from`). */
@@ -429,6 +449,11 @@ export function learningSignals(rows: LedgerRow[], opts: SignalOptions = {}): Le
 
   const reviewBacklogSize = opts.openCandidateCount ?? null;
 
+  const oldestOpenPrAgeDays =
+    opts.oldestOpenPrDate && today && isValidCalendarDate(opts.oldestOpenPrDate)
+      ? daysBetween(opts.oldestOpenPrDate, today)
+      : null;
+
   return {
     zeroMergeStreak,
     duplicateDirections,
@@ -440,6 +465,7 @@ export function learningSignals(rows: LedgerRow[], opts: SignalOptions = {}): Le
     daysSinceLastRow,
     ledgerStale,
     reviewBacklogSize,
+    oldestOpenPrAgeDays,
   };
 }
 

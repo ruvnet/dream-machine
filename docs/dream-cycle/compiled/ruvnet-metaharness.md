@@ -161,7 +161,13 @@ if available):
 - zero of the last 14 candidate PRs merged → bias to a tiny, one-parameter,
   easily-reviewable candidate;
 - three consecutive gist self-scores < 5 → reduce tonight to a single surface;
-- a long `LLM_EVAL=blocked` streak → prefer no-model-call candidates and say so.
+- a long `LLM_EVAL=blocked` streak → prefer no-model-call candidates and say so;
+- the oldest open candidate PR's age (`oldestOpenPrAgeDays`, from
+  `--oldest-open-pr-date <that PR's created_at date>`) growing night over
+  night with nothing closing, merging or refreshing it → state the exact
+  number of days in the FINAL REPORT; a backlog's age, not just its size
+  (`reviewBacklogSize`), is a distinct piece of evidence worth carrying
+  forward into tonight's decisions.
 
 # STEP 1.5: MODE SELECTION — CONSOLIDATE, RESEARCH-ONLY, IMPLEMENT OR RESEARCH
 
