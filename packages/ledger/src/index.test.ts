@@ -377,6 +377,37 @@ describe('learning signals', () => {
     expect({ ...withBacklog, reviewBacklogSize: null }).toEqual(without);
   });
 
+  it('oldestOpenPrAgeDays is null when oldestOpenPrDate or today is omitted (default behavior)', () => {
+    const { rows } = parseLedger(appendRow(emptyLedger(), row()));
+    expect(learningSignals(rows).oldestOpenPrAgeDays).toBeNull();
+    expect(learningSignals(rows, { oldestOpenPrDate: '2026-09-08' }).oldestOpenPrAgeDays).toBeNull();
+    expect(learningSignals(rows, { today: '2026-12-17' }).oldestOpenPrAgeDays).toBeNull();
+  });
+
+  it('oldestOpenPrAgeDays computes days between the oldest open PR and today', () => {
+    const { rows } = parseLedger(appendRow(emptyLedger(), row()));
+    const s = learningSignals(rows, { oldestOpenPrDate: '2026-09-08', today: '2026-12-17' });
+    expect(s.oldestOpenPrAgeDays).toBe(100);
+  });
+
+  it('oldestOpenPrAgeDays rejects a non-calendar-date oldestOpenPrDate rather than returning NaN', () => {
+    const { rows } = parseLedger(appendRow(emptyLedger(), row()));
+    const s = learningSignals(rows, { oldestOpenPrDate: '2026-13-40', today: '2026-12-17' });
+    expect(s.oldestOpenPrAgeDays).toBeNull();
+  });
+
+  it('oldestOpenPrAgeDays does not affect reviewBacklogSize or any other signal', () => {
+    const { rows } = parseLedger(appendRow(emptyLedger(), row()));
+    const without = learningSignals(rows, { today: '2026-12-17', openCandidateCount: 8 });
+    const withAge = learningSignals(rows, {
+      today: '2026-12-17',
+      openCandidateCount: 8,
+      oldestOpenPrDate: '2026-09-08',
+    });
+    expect(withAge.oldestOpenPrAgeDays).toBe(100);
+    expect({ ...withAge, oldestOpenPrAgeDays: null }).toEqual(without);
+  });
+
   describe('distinctDatesInWindow', () => {
     it('equals nightsConsidered when every windowed row has a distinct date', () => {
       let l = emptyLedger();

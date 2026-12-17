@@ -323,6 +323,33 @@ describe('ledger', () => {
     expect(r.code).toBe(1);
     expect(r.err).toContain('--open-count expects a non-negative integer');
   });
+  it('signals oldestOpenPrAgeDays defaults to null without --oldest-open-pr-date', async () => {
+    const r = await run(['ledger', 'signals', '--path', 'L.md'], mockIO({ 'L.md': ledgerMd }));
+    expect(JSON.parse(r.out).oldestOpenPrAgeDays).toBeNull();
+  });
+  it('signals --oldest-open-pr-date computes oldestOpenPrAgeDays against io.now()', async () => {
+    const r = await run(
+      ['ledger', 'signals', '--path', 'L.md', '--oldest-open-pr-date', '2026-05-05'],
+      mockIO({ 'L.md': ledgerMd }),
+    );
+    expect(JSON.parse(r.out).oldestOpenPrAgeDays).toBe(100);
+  });
+  it('signals rejects a non-calendar-date --oldest-open-pr-date with a clear usage error, not NaN', async () => {
+    const r = await run(
+      ['ledger', 'signals', '--path', 'L.md', '--oldest-open-pr-date', 'not-a-date'],
+      mockIO({ 'L.md': ledgerMd }),
+    );
+    expect(r.code).toBe(1);
+    expect(r.err).toContain('--oldest-open-pr-date expects a YYYY-MM-DD date');
+  });
+  it('signals rejects a value-less --oldest-open-pr-date with a clear usage error, not a crash', async () => {
+    const r = await run(
+      ['ledger', 'signals', '--path', 'L.md', '--oldest-open-pr-date'],
+      mockIO({ 'L.md': ledgerMd }),
+    );
+    expect(r.code).toBe(1);
+    expect(r.err).toContain('--oldest-open-pr-date expects a YYYY-MM-DD date');
+  });
   it('append writes a row (bootstraps ledger if missing)', async () => {
     const io = mockIO();
     const r = await run(

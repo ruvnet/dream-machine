@@ -16,6 +16,7 @@ import {
   legacyPrefixDigest,
   outcomeMetrics,
   implementationBacklog,
+  isValidCalendarDate,
   VERDICTS,
   EVALS,
   type LedgerRow,
@@ -155,12 +156,15 @@ Commands:
   ledger legacy-digest --path L --since-row N          Print the sha256 digest of rows 1..N-1, to
                                                          pass as ledger verify's --legacy-digest
   ledger signals  [--path L] [--merged "7,12"] [--pending "f1|f2"] [--open-count N]
+                  [--oldest-open-pr-date YYYY-MM-DD]
                                                        Print STEP 1.1 learning signals
                                                          (--merged: known-merged PR numbers;
                                                          omitted → zeroMergeStreak defaults
                                                          to a worst-case, unverified true;
                                                          --open-count: live count of open,
-                                                         unmerged candidate PRs → reviewBacklogSize)
+                                                         unmerged candidate PRs → reviewBacklogSize;
+                                                         --oldest-open-pr-date: that backlog's
+                                                         oldest PR's creation date → oldestOpenPrAgeDays)
   ledger stats    [--path LEDGER.md]                   Verdict distribution
   ledger outcomes [--path L] [--merged "7,12"] [--closed "9"] [--open ".."] [--stale ".."] [--open-count N]
                                                        Ledger-wide outcome metrics (merge rate,
@@ -242,6 +246,22 @@ function parseOpenCandidateCount(flag: string | boolean | undefined): number | u
     throw new Error('--open-count expects a non-negative integer, e.g. --open-count 5');
   }
   return n;
+}
+
+/**
+ * Parse `--oldest-open-pr-date YYYY-MM-DD` into `learningSignals`'
+ * `oldestOpenPrDate` option (the oldest currently-open, unmerged candidate
+ * PR's creation date). Same fail-closed shape as `--merged`/`--open-count`: a
+ * value-less flag or a non-calendar-date value throws a clear usage error.
+ * Omitted entirely → `undefined`, preserving today's `oldestOpenPrAgeDays:
+ * null` default.
+ */
+function parseOldestOpenPrDate(flag: string | boolean | undefined): string | undefined {
+  if (flag === undefined) return undefined;
+  if (typeof flag !== 'string' || !isValidCalendarDate(flag)) {
+    throw new Error('--oldest-open-pr-date expects a YYYY-MM-DD date, e.g. --oldest-open-pr-date 2026-09-08');
+  }
+  return flag;
 }
 
 /**
@@ -383,9 +403,16 @@ export async function run(argv: string[], io: IO): Promise<RunResult> {
           const mergedPrNumbers = parseMergedPrNumbers(flags.merged);
           const pendingFindings = parsePendingFindings(flags.pending as string | undefined);
           const openCandidateCount = parseOpenCandidateCount(flags['open-count']);
+          const oldestOpenPrDate = parseOldestOpenPrDate(flags['oldest-open-pr-date']);
           sink.log(
             JSON.stringify(
-              learningSignals(rows, { today: io.now(), mergedPrNumbers, pendingFindings, openCandidateCount }),
+              learningSignals(rows, {
+                today: io.now(),
+                mergedPrNumbers,
+                pendingFindings,
+                openCandidateCount,
+                oldestOpenPrDate,
+              }),
               null,
               2,
             ),
