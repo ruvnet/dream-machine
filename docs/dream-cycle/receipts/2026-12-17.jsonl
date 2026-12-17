@@ -1,0 +1,10 @@
+{"ts":"2026-12-17T10:23:50Z","kind":"intent","action":"create_issue","target":"ruvnet/dream-machine#issues","inputs_sha256":"issue-title-hash-not-applicable-see-body"}
+{"ts":"2026-12-17T10:24:01Z","kind":"result","action":"create_issue","target":"ruvnet/dream-machine#241","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/issues/241"}
+{"ts":"2026-12-17T10:25:10Z","kind":"intent","action":"push_branch","target":"dream/2026-12-17-routine-self-review","inputs_sha256":"e2d1f1803dffd2e751f2621b0d8e8e6a97d8e96c"}
+{"ts":"2026-12-17T10:25:22Z","kind":"result","action":"push_branch","target":"dream/2026-12-17-routine-self-review","outcome":"ok","ref":"e2d1f1803dffd2e751f2621b0d8e8e6a97d8e96c"}
+{"ts":"2026-12-17T10:25:40Z","kind":"intent","action":"create_pr","target":"ruvnet/dream-machine#pulls","inputs_sha256":"head=dream/2026-12-17-routine-self-review;base=main;draft=true"}
+{"ts":"2026-12-17T10:25:55Z","kind":"result","action":"create_pr","target":"ruvnet/dream-machine#242","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/pull/242"}
+{"ts":"2026-12-17T10:26:30Z","kind":"intent","action":"add_labels","target":"ruvnet/dream-machine#242","inputs_sha256":"dream-cycle,research"}
+{"ts":"2026-12-17T10:26:35Z","kind":"result","action":"add_labels","target":"ruvnet/dream-machine#242","outcome":"ok","ref":"dream-cycle,research"}
+{"ts":"2026-12-17T10:27:00Z","kind":"intent","action":"push_branch","target":"dream/2026-12-17-routine-self-review","inputs_sha256":"a12a1a8-pr-number-fixup"}
+{"ts":"2026-12-17T10:27:10Z","kind":"result","action":"push_branch","target":"dream/2026-12-17-routine-self-review","outcome":"ok","ref":"a12a1a8"}
