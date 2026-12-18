@@ -2,4 +2,5 @@
 {"ts":"2026-12-18T10:24:45Z","kind":"result","action":"open_issue","target":"ruvnet/dream-machine#243","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/issues/243"}
 {"ts":"2026-12-18T10:24:45Z","kind":"intent","action":"gist_create","target":"docs/dream-cycle/2026-12-18-security-adversarial-report.md","inputs_sha256":"0fa2a225de2ec521e16da7e082274f8a31fdaf2cbc170fa0c486ff3c1c782558"}
 {"ts":"2026-12-18T10:24:45Z","kind":"result","action":"gist_create","target":"local-fallback","outcome":"failed","ref":"auto-mode-classifier-denied:sensitive-information-leakage"}
-{"ts":"2026-12-18T10:24:45Z","kind":"intent","action":"push_branch","target":"dream/2026-12-18-ledger","inputs_sha256":"0fa2a225de2ec521e16da7e082274f8a31fdaf2cbc170fa0c486ff3c1c782558"}
+{"ts":"2026-12-18T10:24:45Z","kind":"intent","action":"push","target":"dream/2026-12-18-ledger","inputs_sha256":"0fa2a225de2ec521e16da7e082274f8a31fdaf2cbc170fa0c486ff3c1c782558"}
+{"ts":"2026-12-18T10:28:00Z","kind":"result","action":"push","target":"dream/2026-12-18-ledger","outcome":"ok","ref":"9f07ec45806e5ee052ceab9c84d7647f97b813fd"}
