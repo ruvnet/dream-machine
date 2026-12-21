@@ -2,3 +2,5 @@
 {"ts":"2026-12-21T10:20:25Z","kind":"result","action":"gist","target":"gist:new","outcome":"failed","ref":"403 Gist writes are not permitted through this proxy"}
 {"ts":"2026-12-21T10:21:12Z","kind":"intent","action":"issue","target":"ruvnet/dream-machine#new","inputs_sha256":"d25781824ac85adbb74160035e5a17b246a4b59a5e5bc4a8c3a02959c7cd545b"}
 {"ts":"2026-12-21T10:21:40Z","kind":"result","action":"issue","target":"ruvnet/dream-machine#246","outcome":"ok","ref":"https://github.com/ruvnet/dream-machine/issues/246"}
+{"ts":"2026-12-21T10:22:24Z","kind":"intent","action":"push","target":"origin/dream/2026-12-21-ledger","inputs_sha256":"7c517edf01345c41b609db70ecd5a0335e9edc63"}
+{"ts":"2026-12-21T10:22:35Z","kind":"result","action":"push","target":"origin/dream/2026-12-21-ledger","outcome":"ok","ref":"7c517ed"}
