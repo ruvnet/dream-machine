@@ -229,6 +229,19 @@ is at or above its limit, at most once per 7 days. The candidate is
 a change to this routine (its `dream.config` or the compile template), not to
 product code.
 
+0. **Backlog check, before anything else.** Count currently-open, unmerged
+   `routine-self-review` PRs (`openSelfReviewPrCount`, from
+   `dream-machine ledger signals --open-self-review-count N` or a live `gh`
+   check). If it is ≥ 3, three or more already-proposed self-review fixes are
+   sitting unreviewed, and opening a fourth only grows that pile without
+   addressing why nothing in it gets merged — escalate instead of proposing a
+   new candidate. Open no new PR and skip items 2–6 below. Post one comment on
+   the oldest still-open `routine-self-review` PR stating the exact count
+   and that PR's age in days, then still perform item 1 (score the last
+   forecast) and STEP 25 (append the ledger row, prefixed
+   `[self-review-escalation]`, with `evaluated=no` / `verdict=INCONCLUSIVE`).
+   This still satisfies tonight's self-review for the 7-day
+   cadence; it does not touch `selfReview.everyDays` itself.
 1. **Score the last forecast first.** Find the previous `routine-self-review`
    row in `docs/research/nightly/LEDGER.md`; its Effect column holds a frozen forecast. Measure
    it now and record HIT or MISS with the numbers. A missed forecast is evidence
