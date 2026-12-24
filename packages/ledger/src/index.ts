@@ -316,6 +316,17 @@ export interface LearningSignals {
    * count reach the same dashboard `zeroMergeStreak` already reaches.
    */
   reviewBacklogSize: number | null;
+  /**
+   * Currently-open, unmerged `routine-self-review` candidate PR count (a
+   * subset of `reviewBacklogSize`), echoed from `openSelfReviewPrCount`
+   * (null when the caller didn't supply one). `reviewBacklogSize` counts
+   * every open dream-cycle candidate without distinguishing regular
+   * candidates from self-review PRs about the routine itself; STEP 1.6
+   * needs this count on its own to decide whether opening yet another
+   * self-review PR would only add to a pile that is not getting reviewed,
+   * rather than to escalate instead.
+   */
+  openSelfReviewPrCount: number | null;
 }
 
 export interface SignalOptions {
@@ -346,6 +357,13 @@ export interface SignalOptions {
    * prior behavior — this option adds a field, it changes no existing one).
    */
   openCandidateCount?: number;
+  /**
+   * Count of currently-open, unmerged `routine-self-review` candidate PRs
+   * (a subset of `openCandidateCount`), from a live GitHub check the caller
+   * already ran. Omit for `openSelfReviewPrCount: null` (byte-identical
+   * prior behavior — this option adds a field, it changes no existing one).
+   */
+  openSelfReviewPrCount?: number;
 }
 
 /** Whole days between two YYYY-MM-DD dates (UTC, `to` minus `from`). */
@@ -428,6 +446,7 @@ export function learningSignals(rows: LedgerRow[], opts: SignalOptions = {}): Le
   const ledgerStale = daysSinceLastRow !== null && daysSinceLastRow > staleAfterDays;
 
   const reviewBacklogSize = opts.openCandidateCount ?? null;
+  const openSelfReviewPrCount = opts.openSelfReviewPrCount ?? null;
 
   return {
     zeroMergeStreak,
@@ -440,6 +459,7 @@ export function learningSignals(rows: LedgerRow[], opts: SignalOptions = {}): Le
     daysSinceLastRow,
     ledgerStale,
     reviewBacklogSize,
+    openSelfReviewPrCount,
   };
 }
 

@@ -377,6 +377,21 @@ describe('learning signals', () => {
     expect({ ...withBacklog, reviewBacklogSize: null }).toEqual(without);
   });
 
+  it('openSelfReviewPrCount is null when omitted (default behavior)', () => {
+    const { rows } = parseLedger(appendRow(emptyLedger(), row()));
+    expect(learningSignals(rows).openSelfReviewPrCount).toBeNull();
+    expect(learningSignals(rows, {}).openSelfReviewPrCount).toBeNull();
+  });
+
+  it('openSelfReviewPrCount echoes the caller-supplied count, independent of reviewBacklogSize', () => {
+    const { rows } = parseLedger(appendRow(emptyLedger(), row()));
+    expect(learningSignals(rows, { openSelfReviewPrCount: 3 }).openSelfReviewPrCount).toBe(3);
+    expect(learningSignals(rows, { openSelfReviewPrCount: 0 }).openSelfReviewPrCount).toBe(0);
+    const both = learningSignals(rows, { openCandidateCount: 22, openSelfReviewPrCount: 8 });
+    expect(both.reviewBacklogSize).toBe(22);
+    expect(both.openSelfReviewPrCount).toBe(8);
+  });
+
   describe('distinctDatesInWindow', () => {
     it('equals nightsConsidered when every windowed row has a distinct date', () => {
       let l = emptyLedger();

@@ -154,13 +154,16 @@ Commands:
                                                          row before the boundary)
   ledger legacy-digest --path L --since-row N          Print the sha256 digest of rows 1..N-1, to
                                                          pass as ledger verify's --legacy-digest
-  ledger signals  [--path L] [--merged "7,12"] [--pending "f1|f2"] [--open-count N]
+  ledger signals  [--path L] [--merged "7,12"] [--pending "f1|f2"] [--open-count N] [--open-self-review-count N]
                                                        Print STEP 1.1 learning signals
                                                          (--merged: known-merged PR numbers;
                                                          omitted → zeroMergeStreak defaults
                                                          to a worst-case, unverified true;
                                                          --open-count: live count of open,
-                                                         unmerged candidate PRs → reviewBacklogSize)
+                                                         unmerged candidate PRs → reviewBacklogSize;
+                                                         --open-self-review-count: live count of open,
+                                                         unmerged routine-self-review PRs (a subset
+                                                         of --open-count) → openSelfReviewPrCount)
   ledger stats    [--path LEDGER.md]                   Verdict distribution
   ledger outcomes [--path L] [--merged "7,12"] [--closed "9"] [--open ".."] [--stale ".."] [--open-count N]
                                                        Ledger-wide outcome metrics (merge rate,
@@ -240,6 +243,23 @@ function parseOpenCandidateCount(flag: string | boolean | undefined): number | u
   const n = typeof flag === 'string' ? Number(flag) : NaN;
   if (!Number.isInteger(n) || n < 0) {
     throw new Error('--open-count expects a non-negative integer, e.g. --open-count 5');
+  }
+  return n;
+}
+
+/**
+ * Parse `--open-self-review-count N` into `learningSignals`' `openSelfReviewPrCount`
+ * option (a live count of currently-open, unmerged `routine-self-review` candidate
+ * PRs — a subset of `--open-count`). Same fail-closed shape as `--open-count`: a
+ * value-less flag or a non-numeric value throws a clear usage error instead of
+ * silently becoming `NaN`. Omitted entirely → `undefined`, preserving today's
+ * `openSelfReviewPrCount: null` default.
+ */
+function parseOpenSelfReviewCount(flag: string | boolean | undefined): number | undefined {
+  if (flag === undefined) return undefined;
+  const n = typeof flag === 'string' ? Number(flag) : NaN;
+  if (!Number.isInteger(n) || n < 0) {
+    throw new Error('--open-self-review-count expects a non-negative integer, e.g. --open-self-review-count 3');
   }
   return n;
 }
@@ -383,9 +403,16 @@ export async function run(argv: string[], io: IO): Promise<RunResult> {
           const mergedPrNumbers = parseMergedPrNumbers(flags.merged);
           const pendingFindings = parsePendingFindings(flags.pending as string | undefined);
           const openCandidateCount = parseOpenCandidateCount(flags['open-count']);
+          const openSelfReviewPrCount = parseOpenSelfReviewCount(flags['open-self-review-count']);
           sink.log(
             JSON.stringify(
-              learningSignals(rows, { today: io.now(), mergedPrNumbers, pendingFindings, openCandidateCount }),
+              learningSignals(rows, {
+                today: io.now(),
+                mergedPrNumbers,
+                pendingFindings,
+                openCandidateCount,
+                openSelfReviewPrCount,
+              }),
               null,
               2,
             ),

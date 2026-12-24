@@ -323,6 +323,32 @@ describe('ledger', () => {
     expect(r.code).toBe(1);
     expect(r.err).toContain('--open-count expects a non-negative integer');
   });
+  it('signals openSelfReviewPrCount defaults to null without --open-self-review-count', async () => {
+    const r = await run(['ledger', 'signals', '--path', 'L.md'], mockIO({ 'L.md': ledgerMd }));
+    expect(JSON.parse(r.out).openSelfReviewPrCount).toBeNull();
+  });
+  it('signals --open-self-review-count echoes independently of --open-count', async () => {
+    const r = await run(
+      ['ledger', 'signals', '--path', 'L.md', '--open-count', '22', '--open-self-review-count', '8'],
+      mockIO({ 'L.md': ledgerMd }),
+    );
+    const parsed = JSON.parse(r.out);
+    expect(parsed.reviewBacklogSize).toBe(22);
+    expect(parsed.openSelfReviewPrCount).toBe(8);
+  });
+  it('signals rejects a non-numeric --open-self-review-count with a clear usage error, not NaN', async () => {
+    const r = await run(
+      ['ledger', 'signals', '--path', 'L.md', '--open-self-review-count', 'abc'],
+      mockIO({ 'L.md': ledgerMd }),
+    );
+    expect(r.code).toBe(1);
+    expect(r.err).toContain('--open-self-review-count expects a non-negative integer');
+  });
+  it('signals rejects a value-less --open-self-review-count with a clear usage error, not a crash', async () => {
+    const r = await run(['ledger', 'signals', '--path', 'L.md', '--open-self-review-count'], mockIO({ 'L.md': ledgerMd }));
+    expect(r.code).toBe(1);
+    expect(r.err).toContain('--open-self-review-count expects a non-negative integer');
+  });
   it('append writes a row (bootstraps ledger if missing)', async () => {
     const io = mockIO();
     const r = await run(

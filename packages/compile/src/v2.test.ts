@@ -117,6 +117,22 @@ describe('v2 compile', () => {
     expect(p).toContain('Score the last forecast first');
   });
 
+  // A self-review PR pile with nobody merging it is the one failure mode
+  // every real self-review night (2026-10-22 through 2026-12-17) has kept
+  // independently rediscovering: opening a 4th, 5th, 6th... proposal just
+  // grows the unreviewed pile. Item 0 escalates instead of compounding it.
+  it('escalates instead of opening another self-review PR once 3 are already open', () => {
+    expect(p).toContain('0. **Backlog check, before anything else.**');
+    expect(p).toContain('openSelfReviewPrCount');
+    expect(p).toContain('--open-self-review-count');
+    expect(p).toContain('skip items 2–6 below');
+    expect(p).toContain('[self-review-escalation]');
+    expect(p.indexOf('0. **Backlog check')).toBeLessThan(p.indexOf('1. **Score the last forecast first.**'));
+    const p1 = compile(v1);
+    expect(p1).not.toContain('Backlog check');
+    expect(p1).not.toContain('openSelfReviewPrCount');
+  });
+
   it('marks ready only on ACCEPT and keeps self-review PRs draft', () => {
     expect(p).toContain('Only when VERDICT=ACCEPT');
     expect(p).toContain('gh pr ready');
