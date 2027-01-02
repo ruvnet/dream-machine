@@ -1,3 +1,6 @@
 {"ts":"2027-01-02T10:19:05Z","kind":"intent","action":"create_issue","target":"ruvnet/dream-machine","inputs_sha256":"8112c13fcb4e6c8b81247d2b594f7ecbf9fa47e29acb3a2a8b50ecd1510977fc"}
 {"ts":"2027-01-02T10:20:34Z","kind":"result","action":"create_issue","target":"ruvnet/dream-machine","outcome":"ok","ref":"#259"}
 {"ts":"2027-01-02T10:21:22Z","kind":"intent","action":"push","target":"dream/2027-01-02-ledger","inputs_sha256":"98c209d8745f653b61e000e66e6bb4a0b3474599ef90ed6b99e64ac5e5528260"}
+{"ts":"2027-01-02T10:21:35Z","kind":"result","action":"push","target":"dream/2027-01-02-ledger","outcome":"ok","ref":"1c4c32ca067526ec346a2fc48c975c8d8ece4ba6"}
+{"ts":"2027-01-02T10:21:53Z","kind":"intent","action":"open_pr","target":"dream/2027-01-02-ledger","inputs_sha256":"cb744a7c1d8b0b6589a21ef4c3a06880b2034414357833411c01a72a10169d8d"}
+{"ts":"2027-01-02T10:22:00Z","kind":"result","action":"open_pr","target":"dream/2027-01-02-ledger","outcome":"ok","ref":"#260"}
