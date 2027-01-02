@@ -248,9 +248,9 @@ to a public gist from this session).
 ## Witness
 
 ```
-report_sha256 : 372f23532414e485e52fa11b696d4bc45020c92fbf015751e8cf1f12fab609fa
+report_sha256 : ecce4ebffbd12ac4d3958fd5ac6a35afe95eab08ac34556b05df555e806f6999
 session_commit: 71d607bea6608180b8c41980dc5386526d3f1f16
-witness       : b9773d70e1b2d947e268d5e647e9ac15f9d821395d738445850b9db5fcc40a8b
+witness       : 50ed771d074259652f44d8d9964e7d5561a29348fdb2c84d2ed04842fc6da38a
 ```
 
 Computed over this file's canonical bytes (everything above this heading,
